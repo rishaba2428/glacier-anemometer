@@ -30,4 +30,17 @@ button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:80
 <p class="help"><b>How to play:</b> Each tower has a rotor and a wind-speed gauge. Tap ◀ or ▶ to adjust its rotor. Bring every gauge into the target green zone shown above.</p>
 <div class="bottom"><button class="start" id="start">Start / Restart</button><button id="next" style="display:none">Next level →</button></div>
 <div id="msg">Press Start / Restart to begin balancing the three towers.</div>
-</main></body></html>
+</main>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+function scene(){
+  ctx.clearRect(0,0,660,230);
+  let sky=ctx.createLinearGradient(0,0,0,230);sky.addColorStop(0,'#bdeaf2');sky.addColorStop(1,'#edf8f4');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,660,230);
+  ctx.fillStyle='#a9d4dd';ctx.beginPath();ctx.moveTo(0,155);ctx.lineTo(95,55);ctx.lineTo(180,150);ctx.lineTo(290,38);ctx.lineTo(405,155);ctx.lineTo(520,65);ctx.lineTo(660,160);ctx.lineTo(660,230);ctx.lineTo(0,230);ctx.fill();
+  ctx.fillStyle='#f8ffff';ctx.beginPath();ctx.moveTo(95,55);ctx.lineTo(65,87);ctx.lineTo(96,78);ctx.lineTo(116,95);ctx.fill();
+  ctx.beginPath();ctx.moveTo(290,38);ctx.lineTo(255,78);ctx.lineTo(291,66);ctx.lineTo(323,90);ctx.fill();
+}
+scene();
+</script></body></html>
