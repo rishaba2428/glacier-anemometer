@@ -7,6 +7,12 @@
 *{box-sizing:border-box}body{margin:0;padding:16px;background:linear-gradient(#14283b,#0c1725);color:#f4f8ff;font-family:system-ui,Arial;display:flex;justify-content:center}
 main{width:min(100%,760px)}h1{font-size:clamp(25px,5vw,36px);margin:4px 0}.sub{color:#b7c8d9;margin:0 0 14px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.pill{background:#20364a;border:1px solid #3a5870;padding:9px 13px;border-radius:12px;font-weight:700}
+.panel{background:#1b3042;border:1px solid #38566e;border-radius:18px;padding:14px}
+canvas{width:100%;display:block;border-radius:13px;background:#d5eff4}
+.towers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.help{font-size:14px;color:#c8d8e5;line-height:1.5}.bottom{display:flex;gap:9px;margin-top:12px}.bottom button{flex:1;padding:13px}
+button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:800;cursor:pointer}button:active{transform:scale(.97)}.start{background:#168d91;padding:13px 18px;font-size:15px}
+#msg{margin-top:12px;padding:12px;border-radius:12px;background:#20364a;border:1px solid #3a5870;min-height:48px}
 </style>
 </head>
 <body><main>
@@ -17,4 +23,11 @@ main{width:min(100%,760px)}h1{font-size:clamp(25px,5vw,36px);margin:4px 0}.sub{c
   <div class="pill">⭐ <span id="score">0</span></div>
   <div class="pill">🎯 Band: <span id="band">40–60</span>%</div>
 </div>
+<div class="panel">
+  <canvas id="scene" width="660" height="230"></canvas>
+  <div class="towers" id="towers"></div>
+</div>
+<p class="help"><b>How to play:</b> Each tower has a rotor and a wind-speed gauge. Tap ◀ or ▶ to adjust its rotor. Bring every gauge into the target green zone shown above.</p>
+<div class="bottom"><button class="start" id="start">Start / Restart</button><button id="next" style="display:none">Next level →</button></div>
+<div id="msg">Press Start / Restart to begin balancing the three towers.</div>
 </main></body></html>
