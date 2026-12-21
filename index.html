@@ -36,11 +36,14 @@ button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:80
 </main>
 <script>
 const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
-let angles=[0,20,40],values=[24,76,42];
+let angles=[0,20,40],values=[24,76,42],active=true;
 const $=id=>document.getElementById(id);
 function renderTowers(){
-  $('towers').innerHTML=values.map((v,i)=>`<div class="tower"><h3>Wind tower ${i+1}</h3><div class="value">${Math.round(v)}%</div><div class="gauge"><div class="fill" style="width:${Math.max(0,Math.min(100,v))}%;background:${v>=40&&v<=60?'#65d99a':'#f3c96b'}"></div></div><div class="controls"><button aria-label="Rotate left">◀</button><button aria-label="Rotate right">▶</button></div></div>`).join('');
+  $('towers').innerHTML=values.map((v,i)=>`<div class="tower"><h3>Wind tower ${i+1}</h3><div class="value">${Math.round(v)}%</div><div class="gauge"><div class="fill" style="width:${Math.max(0,Math.min(100,v))}%;background:${v>=40&&v<=60?'#65d99a':'#f3c96b'}"></div></div><div class="controls"><button aria-label="Rotate left" onclick="adjust(${i},-1)">◀</button><button aria-label="Rotate right" onclick="adjust(${i},1)">▶</button></div></div>`).join('');
 }
+function draw(){scene();renderTowers();}
+window.adjust=(i,dir)=>{if(!active)return;angles[i]=(angles[i]+dir*15+360)%360;values[i]=Math.max(0,Math.min(100,values[i]+dir*5));draw();};
+draw();
 function scene(){
   ctx.clearRect(0,0,660,230);
   let sky=ctx.createLinearGradient(0,0,0,230);sky.addColorStop(0,'#bdeaf2');sky.addColorStop(1,'#edf8f4');
@@ -56,5 +59,4 @@ function scene(){
     ctx.fillStyle='#24495c';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('TOWER '+(i+1),x,211);
   }
 }
-scene();renderTowers();
 </script></body></html>
