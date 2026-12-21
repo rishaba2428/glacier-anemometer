@@ -10,6 +10,9 @@ main{width:min(100%,760px)}h1{font-size:clamp(25px,5vw,36px);margin:4px 0}.sub{c
 .panel{background:#1b3042;border:1px solid #38566e;border-radius:18px;padding:14px}
 canvas{width:100%;display:block;border-radius:13px;background:#d5eff4}
 .towers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.tower{background:#263e52;border:1px solid #45657b;border-radius:13px;padding:10px;text-align:center}
+.tower h3{font-size:14px;margin:0 0 7px}.value{font-size:23px;font-weight:850;color:#a9edff}.gauge{height:9px;background:#102536;border-radius:9px;overflow:hidden;margin:8px 0}.fill{height:100%;background:#f3c96b;width:50%;transition:width .2s}
+.controls{display:flex;gap:6px}.controls button{flex:1;padding:9px 4px;font-size:18px}
 .help{font-size:14px;color:#c8d8e5;line-height:1.5}.bottom{display:flex;gap:9px;margin-top:12px}.bottom button{flex:1;padding:13px}
 button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:800;cursor:pointer}button:active{transform:scale(.97)}.start{background:#168d91;padding:13px 18px;font-size:15px}
 #msg{margin-top:12px;padding:12px;border-radius:12px;background:#20364a;border:1px solid #3a5870;min-height:48px}
@@ -33,8 +36,11 @@ button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:80
 </main>
 <script>
 const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
-let angles=[0,20,40];
+let angles=[0,20,40],values=[24,76,42];
 const $=id=>document.getElementById(id);
+function renderTowers(){
+  $('towers').innerHTML=values.map((v,i)=>`<div class="tower"><h3>Wind tower ${i+1}</h3><div class="value">${Math.round(v)}%</div><div class="gauge"><div class="fill" style="width:${Math.max(0,Math.min(100,v))}%;background:${v>=40&&v<=60?'#65d99a':'#f3c96b'}"></div></div><div class="controls"><button aria-label="Rotate left">◀</button><button aria-label="Rotate right">▶</button></div></div>`).join('');
+}
 function scene(){
   ctx.clearRect(0,0,660,230);
   let sky=ctx.createLinearGradient(0,0,0,230);sky.addColorStop(0,'#bdeaf2');sky.addColorStop(1,'#edf8f4');
@@ -50,5 +56,5 @@ function scene(){
     ctx.fillStyle='#24495c';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('TOWER '+(i+1),x,211);
   }
 }
-scene();
+scene();renderTowers();
 </script></body></html>
