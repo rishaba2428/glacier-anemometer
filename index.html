@@ -45,7 +45,7 @@ function renderTowers(){
 function draw(){scene();renderTowers();}
 function cfg(){return LEVELS[level-1];}
 window.adjust=(i,dir)=>{if(!active)return;const c=cfg();angles[i]=(angles[i]+dir*15+360)%360;values[i]=Math.max(0,Math.min(100,values[i]+dir*c.step));draw();};
-function start(){const c=cfg();values=[...c.init];angles=[0,0,0];time=c.time;active=true;draw();}
+function start(){clearInterval(interval);const c=cfg();values=[...c.init];angles=[0,0,0];time=c.time;active=true;draw();interval=setInterval(()=>{if(!active)return;time--;$('time').textContent=time;if(time<=0){active=false;clearInterval(interval);$('msg').textContent='⏰ Time is up! Press Start / Restart to retry.';}},1000);}
 $('start').onclick=()=>{level=1;score=0;start();};
 draw();
 function scene(){
