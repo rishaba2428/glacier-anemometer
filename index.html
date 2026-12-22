@@ -36,13 +36,17 @@ button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:80
 </main>
 <script>
 const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
-let angles=[0,20,40],values=[24,76,42],active=true;
+const LEVELS=[{name:'Calm Shelf',init:[24,76,42],time:60,step:5,gustMs:5000,gustDelta:4,min:40,max:60}];
+let level=1,score=0,angles=[0,0,0],values=[24,76,42],time=60,active=false,interval=null,gust=null;
 const $=id=>document.getElementById(id);
 function renderTowers(){
   $('towers').innerHTML=values.map((v,i)=>`<div class="tower"><h3>Wind tower ${i+1}</h3><div class="value">${Math.round(v)}%</div><div class="gauge"><div class="fill" style="width:${Math.max(0,Math.min(100,v))}%;background:${v>=40&&v<=60?'#65d99a':'#f3c96b'}"></div></div><div class="controls"><button aria-label="Rotate left" onclick="adjust(${i},-1)">◀</button><button aria-label="Rotate right" onclick="adjust(${i},1)">▶</button></div></div>`).join('');
 }
 function draw(){scene();renderTowers();}
-window.adjust=(i,dir)=>{if(!active)return;angles[i]=(angles[i]+dir*15+360)%360;values[i]=Math.max(0,Math.min(100,values[i]+dir*5));draw();};
+function cfg(){return LEVELS[level-1];}
+window.adjust=(i,dir)=>{if(!active)return;const c=cfg();angles[i]=(angles[i]+dir*15+360)%360;values[i]=Math.max(0,Math.min(100,values[i]+dir*c.step));draw();};
+function start(){const c=cfg();values=[...c.init];angles=[0,0,0];time=c.time;active=true;draw();}
+$('start').onclick=()=>{level=1;score=0;start();};
 draw();
 function scene(){
   ctx.clearRect(0,0,660,230);
