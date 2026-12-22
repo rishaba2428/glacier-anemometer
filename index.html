@@ -25,6 +25,7 @@ button{border:0;border-radius:10px;background:#41627a;color:white;font-weight:80
   <div class="pill">⏱ <span id="time">60</span>s</div>
   <div class="pill">⭐ <span id="score">0</span></div>
   <div class="pill">🎯 Band: <span id="band">40–60</span>%</div>
+  <div class="lvl-pills" id="lvlPills"></div>
 </div>
 <div class="panel">
   <canvas id="scene" width="660" height="230"></canvas>
@@ -46,7 +47,9 @@ const $=id=>document.getElementById(id);
 function renderTowers(){
   $('towers').innerHTML=values.map((v,i)=>`<div class="tower"><h3>Wind tower ${i+1}</h3><div class="value">${Math.round(v)}%</div><div class="gauge"><div class="fill" style="width:${Math.max(0,Math.min(100,v))}%;background:${v>=cfg().min&&v<=cfg().max?'#65d99a':'#f3c96b'}"></div></div><div class="controls"><button aria-label="Rotate left" onclick="adjust(${i},-1)">◀</button><button aria-label="Rotate right" onclick="adjust(${i},1)">▶</button></div></div>`).join('');
 }
-function draw(){const c=cfg();scene();renderTowers();$('time').textContent=time;$('score').textContent=score;$('level').textContent=level;$('band').textContent=`${c.min}–${c.max}`;}
+function renderPills(){$('lvlPills').innerHTML=LEVELS.map((l,idx)=>`<button class="lvl-btn ${idx+1===level?'active':''} ${cleared.has(idx+1)?'done':''}" onclick="jumpLevel(${idx+1})">L${idx+1}</button>`).join('');}
+window.jumpLevel=l=>{level=l;start();};
+function draw(){const c=cfg();scene();renderTowers();renderPills();$('time').textContent=time;$('score').textContent=score;$('level').textContent=level;$('band').textContent=`${c.min}–${c.max}`;}
 function cfg(){return LEVELS[level-1];}
 window.adjust=(i,dir)=>{if(!active)return;const c=cfg();angles[i]=(angles[i]+dir*15+360)%360;values[i]=Math.max(0,Math.min(100,values[i]+dir*c.step));draw();checkWin();};
 function checkWin(){const c=cfg();if(values.every(v=>v>=c.min&&v<=c.max)){active=false;clearInterval(interval);clearInterval(gust);if(!cleared.has(level)){score+=level*100+time*2;cleared.add(level);}draw();$('msg').textContent='🎉 Level '+level+' balanced!';if(level<LEVELS.length){$('next').style.display='block';$('next').textContent='Next: Level '+(level+1)+' →';}else{$('next').style.display='none';$('msg').textContent+=' All 5 levels conquered! 🏆';}}}
