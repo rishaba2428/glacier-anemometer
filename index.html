@@ -39,7 +39,8 @@ const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
 const LEVELS=[{name:'Calm Shelf',init:[24,76,42],time:60,step:5,gustMs:5000,gustDelta:4,min:40,max:60},
   {name:'Ridge Crosswind',init:[15,83,31],time:50,step:7,gustMs:3500,gustDelta:7,min:40,max:60},
   {name:'Katabatic Surge',init:[12,88,20],time:46,step:6,gustMs:3000,gustDelta:8,min:42,max:58},
-  {name:'Polar Vortex',init:[8,92,14],time:42,step:5,gustMs:2500,gustDelta:9,min:43,max:57}];
+  {name:'Polar Vortex',init:[8,92,14],time:42,step:5,gustMs:2500,gustDelta:9,min:43,max:57},
+  {name:'Apex Blizzard',init:[5,95,90],time:40,step:4,gustMs:2100,gustDelta:10,min:44,max:56}];
 let level=1,score=0,angles=[0,0,0],values=[24,76,42],time=60,active=false,interval=null,gust=null;
 const $=id=>document.getElementById(id);
 function renderTowers(){
