@@ -45,7 +45,7 @@ function renderTowers(){
 function draw(){scene();renderTowers();}
 function cfg(){return LEVELS[level-1];}
 window.adjust=(i,dir)=>{if(!active)return;const c=cfg();angles[i]=(angles[i]+dir*15+360)%360;values[i]=Math.max(0,Math.min(100,values[i]+dir*c.step));draw();};
-function start(){clearInterval(interval);const c=cfg();values=[...c.init];angles=[0,0,0];time=c.time;active=true;draw();interval=setInterval(()=>{if(!active)return;time--;$('time').textContent=time;if(time<=0){active=false;clearInterval(interval);$('msg').textContent='⏰ Time is up! Press Start / Restart to retry.';}},1000);}
+function start(){clearInterval(interval);clearInterval(gust);const c=cfg();values=[...c.init];angles=[0,0,0];time=c.time;active=true;draw();interval=setInterval(()=>{if(!active)return;time--;$('time').textContent=time;if(time<=0){active=false;clearInterval(interval);clearInterval(gust);$('msg').textContent='⏰ Time is up! Press Start / Restart to retry.';}},1000);gust=setInterval(()=>{if(!active)return;let i=Math.floor(Math.random()*3),shift=(Math.random()>.5?1:-1)*c.gustDelta;values[i]=Math.max(0,Math.min(100,values[i]+shift));$('msg').textContent='💨 A wind gust shifted Tower '+(i+1)+'!';draw();},c.gustMs);}
 $('start').onclick=()=>{level=1;score=0;start();};
 draw();
 function scene(){
